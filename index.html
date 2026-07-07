@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>생활 백과 계산기 - Utility Suite</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons for beautiful modern symbols -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Ambient glowing backgrounds -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <i data-lucide="calculator"></i>
+        </div>
+        <div class="logo-text">
+          <h1>생활 계산기</h1>
+          <p>Everyday Utility Kit</p>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <button class="nav-btn active" data-tab="general-calc">
+              <i data-lucide="calculator"></i>
+              일반 계산기
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-tab="bmi-calc">
+              <i data-lucide="activity"></i>
+              비만도 (BMI)
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-tab="dutch-calc">
+              <i data-lucide="users"></i>
+              더치페이
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-tab="unit-calc">
+              <i data-lucide="scale"></i>
+              단위 변환기
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- 1. GENERAL CALCULATOR CARD -->
+      <section id="general-calc" class="calculator-card active">
+        <div class="calc-header">
+          <h2>일반 계산기</h2>
+          <p>사칙연산과 계산 내역 기록을 지원하는 기본 계산기입니다.</p>
+        </div>
+        
+        <div class="calc-layout-flex">
+          <div class="calc-main-panel">
+            <div class="calc-display">
+              <div id="calc-history-preview" class="calc-history-preview"></div>
+              <div id="calc-current-val" class="calc-current-val">0</div>
+            </div>
+            
+            <div class="calculator-grid">
+              <button class="calc-btn clear-btn" data-val="ac">AC</button>
+              <button class="calc-btn clear-btn" data-val="del"><i data-lucide="delete"></i></button>
+              <button class="calc-btn op-btn" data-val="%">%</button>
+              <button class="calc-btn op-btn" data-val="/">÷</button>
+              
+              <button class="calc-btn" data-val="7">7</button>
+              <button class="calc-btn" data-val="8">8</button>
+              <button class="calc-btn" data-val="9">9</button>
+              <button class="calc-btn op-btn" data-val="*">×</button>
+              
+              <button class="calc-btn" data-val="4">4</button>
+              <button class="calc-btn" data-val="5">5</button>
+              <button class="calc-btn" data-val="6">6</button>
+              <button class="calc-btn op-btn" data-val="-">-</button>
+              
+              <button class="calc-btn" data-val="1">1</button>
+              <button class="calc-btn" data-val="2">2</button>
+              <button class="calc-btn" data-val="3">3</button>
+              <button class="calc-btn op-btn" data-val="+">+</button>
+              
+              <button class="calc-btn" data-val="sign">+/-</button>
+              <button class="calc-btn" data-val="0">0</button>
+              <button class="calc-btn" data-val=".">.</button>
+              <button class="calc-btn equal-btn" data-val="=">=</button>
+            </div>
+          </div>
+
+          <div class="calc-history-panel">
+            <div class="history-title">
+              <span>계산 기록</span>
+              <button id="clear-history-btn" class="history-clear-btn">
+                <i data-lucide="trash-2" style="width: 12px; height: 12px;"></i> 비우기
+              </button>
+            </div>
+            <div id="history-list" class="history-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. BMI CALCULATOR CARD -->
+      <section id="bmi-calc" class="calculator-card">
+        <div class="calc-header">
+          <h2>비만도 (BMI) 계산기</h2>
+          <p>신장과 체중을 입력하여 비만도 지수를 확인하고 건강 상태를 진단해 보세요.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="bmi-gender">성별</label>
+            <div class="input-wrapper">
+              <select id="bmi-gender">
+                <option value="male">남성</option>
+                <option value="female">여성</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="bmi-age-group">연령대</label>
+            <div class="input-wrapper">
+              <select id="bmi-age-group">
+                <option value="adult" selected>청/장년층 (만 19~64세)</option>
+                <option value="senior">노년층 (만 65세 이상)</option>
+                <option value="child">소아/청소년 (만 18세 이하)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="bmi-height">신장 (키)</label>
+            <div class="input-wrapper">
+              <input type="number" id="bmi-height" placeholder="예: 172" class="has-suffix" min="50" max="250">
+              <span class="input-suffix">cm</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="bmi-weight">체중 (몸무게)</label>
+            <div class="input-wrapper">
+              <input type="number" id="bmi-weight" placeholder="예: 65" class="has-suffix" min="10" max="300">
+              <span class="input-suffix">kg</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-calc-bmi" class="btn-primary">
+          <i data-lucide="activity"></i> 비만도 분석하기
+        </button>
+
+        <div id="bmi-result" class="result-section">
+          <div class="bmi-visualizer">
+            <div id="bmi-pointer" class="bmi-pointer" style="left: 50%;"></div>
+          </div>
+          <div class="bmi-labels">
+            <span>저체중 (18.5)</span>
+            <span>정상 (23)</span>
+            <span>과체중 (25)</span>
+            <span>비만 (30)</span>
+            <span>고도비만</span>
+          </div>
+
+          <div class="bmi-status-card">
+            <div class="bmi-score-box">
+              <div id="bmi-score-val" class="bmi-score-val">22.0</div>
+              <div class="bmi-score-label">BMI 지수</div>
+            </div>
+            <div class="bmi-verdict-box">
+              <div id="bmi-verdict-title" class="bmi-verdict-title">정상 체중</div>
+              <div id="bmi-verdict-desc" class="bmi-verdict-desc">매우 건강한 범위에 있습니다! 현재 체중을 유지해 주세요.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DUTCH PAY CALCULATOR CARD -->
+      <section id="dutch-calc" class="calculator-card">
+        <div class="calc-header">
+          <h2>더치페이 (정산) 계산기</h2>
+          <p>모임 회비나 식비를 깔끔하게 나누고, 원하는 단위로 쉽게 잔돈을 정산하세요.</p>
+        </div>
+
+        <div class="input-group">
+          <label for="dutch-total">총 정산 금액</label>
+          <div class="input-wrapper">
+            <input type="number" id="dutch-total" placeholder="예: 87500" class="has-suffix" min="0">
+            <span class="input-suffix">원</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="dutch-people">정산 인원</label>
+          <div class="input-wrapper">
+            <input type="number" id="dutch-people" placeholder="예: 4" class="has-suffix" min="1">
+            <span class="input-suffix">명</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="dutch-round">단위 절삭 (꼬리 금액 버림)</label>
+          <div class="input-wrapper">
+            <select id="dutch-round">
+              <option value="1">원 단위까지 정확히 (절삭 없음)</option>
+              <option value="10">10원 미만 버림 (10원 단위로)</option>
+              <option value="100">100원 미만 버림 (100원 단위로)</option>
+              <option value="1000">1,000원 미만 버림 (1,000원 단위로)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-calc-dutch" class="btn-primary">
+          <i data-lucide="users"></i> 정산 계산하기
+        </button>
+
+        <div id="dutch-result" class="result-section">
+          <div class="dutch-breakdown">
+            <div class="dutch-row highlight">
+              <span class="label">1인당 납부 금액</span>
+              <span class="value"><span id="dutch-per-person">0</span> 원</span>
+            </div>
+            <div class="dutch-row">
+              <span class="label">절삭하고 남은 잔돈 (총무 부담 또는 적립)</span>
+              <span class="value"><span id="dutch-change">0</span> 원</span>
+            </div>
+            <div class="dutch-row">
+              <span class="label">절삭 적용 전 실제 1인 금액</span>
+              <span class="value"><span id="dutch-exact">0</span> 원</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. UNIT CONVERTER CARD -->
+      <section id="unit-calc" class="calculator-card">
+        <div class="calc-header">
+          <h2>단위 변환기</h2>
+          <p>다양한 단위 변환 및 실생활 유용한 **평수(㎡)** 변환을 지원합니다.</p>
+        </div>
+
+        <div class="unit-tabs">
+          <button class="unit-tab-btn active" data-unit-type="area">넓이 (평 ↔ ㎡)</button>
+          <button class="unit-tab-btn" data-unit-type="length">길이</button>
+          <button class="unit-tab-btn" data-unit-type="weight">무게</button>
+          <button class="unit-tab-btn" data-unit-type="temp">온도</button>
+        </div>
+
+        <div class="converter-grid">
+          <div class="input-group">
+            <label id="unit-label-from">단위 A</label>
+            <div class="input-wrapper">
+              <input type="number" id="unit-val-from" value="1">
+              <select id="unit-select-from">
+                <!-- Dynamically populated via JS -->
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label id="unit-label-to">단위 B</label>
+            <div class="input-wrapper">
+              <input type="number" id="unit-val-to" value="3.305785">
+              <select id="unit-select-to">
+                <!-- Dynamically populated via JS -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-convert-tips" id="quick-convert-tips">
+          💡 **부동산 꿀팁**: 1평은 약 3.3㎡(정확히 3.305785㎡)입니다. 반대로 ㎡에서 평을 구할 때는 ㎡ 수치에 **0.3025**를 곱하시면 간편하게 아파트 평수를 계산할 수 있습니다.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
